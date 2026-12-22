@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração | Lua RP</title><link rel="icon" href="/imagens/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header class="top"><div class="top-inner"><a class="brand" href="/"><span class="moon-logo" aria-hidden="true">☾</span><span>lua<span class="brand-dot">.</span> <small>RP</small></span></a><div class="admin-top-actions"><a class="button ghost compact" href="/">Ver site</a><a class="button ghost compact" href="/signout-with-chatgpt?return_to=%2F" target="_top">Sair</a></div></div></header>
+<main class="wrap content-section admin">
+  <p class="overline">ÁREA DA AUTORA</p><div class="section-head"><div><h1>Painel editorial</h1><p>Continue escrevendo a história da Lua. Você pode salvar rascunhos e publicar quando estiver pronta.</p></div><button class="button primary" id="newStory">Nova história</button></div>
+  <section class="admin-stats" aria-label="Resumo editorial"><div><strong id="countPublished">—</strong><span>Histórias publicadas</span></div><div><strong id="countDrafts">—</strong><span>Rascunhos</span></div><div><strong>16</strong><span>Capítulos originais preservados</span></div></section>
+  <div class="admin-layout">
+    <section class="admin-library panel"><div class="section-head"><h2>Minhas histórias</h2><select id="listFilter" aria-label="Filtrar histórias"><option value="all">Todas</option><option value="published">Publicadas</option><option value="draft">Rascunhos</option></select></div><input id="adminSearch" type="search" placeholder="Buscar pelo título" aria-label="Buscar pelo título"><p id="listMessage" class="small" role="status">Carregando…</p><div id="adminList"></div></section>
+    <section class="panel admin-editor" id="editor">
+      <div class="section-head"><div><p class="overline" id="editorMode">NOVA HISTÓRIA</p><h2 id="editorTitle">Escrever uma história</h2></div><span id="editorStatus" class="editor-status">Rascunho</span></div>
+      <form id="storyForm" class="form">
+        <div class="admin-form-row"><div><label for="kind">Tipo</label><select id="kind"><option value="fragment">Fragmento em primeira pessoa</option><option value="chapter">Novo capítulo do livro</option></select></div><div><label for="category">Tema</label><select id="category"><option>Família</option><option>Amizade</option><option>Amor</option><option>Trabalho</option><option>Outros</option></select></div></div>
+        <label for="title">Título</label><input id="title" required maxlength="180" placeholder="Ex.: Um novo começo">
+        <label for="subtitle">Subtítulo (opcional)</label><input id="subtitle" maxlength="180" placeholder="Uma frase que acompanha a história">
+        <label for="summary">Resumo para o cartão e a linha do tempo</label><textarea id="summary" rows="2" maxlength="600" placeholder="Uma breve apresentação do que acontece neste momento."></textarea>
+        <label for="storyContent">História</label><textarea id="storyContent" required maxlength="150000" rows="17" placeholder="Escreva aqui. Separe os parágrafos com uma linha em branco. Para um subtítulo, comece a linha com ##."></textarea>
+        <div class="editor-bottom"><span id="wordCount" class="small">0 palavras</span><button id="previewButton" class="button secondary compact" type="button">Prévia</button></div>
+        <div class="actions"><button class="button secondary" type="button" id="saveDraft">Salvar rascunho</button><button class="button primary" type="submit" id="publish">Publicar história</button></div>
+        <p id="saveMessage" role="status"></p>
+      </form>
+      <section id="previewPanel" hidden><div class="section-head"><h2>Prévia da leitura</h2><button type="button" id="closePreview" class="button secondary compact">Fechar</button></div><article id="storyPreview" class="chapter-article"></article></section>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="moon-logo">☾</span>lua<span class="brand-dot">.</span></a><p>Painel de administração · Lua RP</p></div></footer>
+<script src="/js/admin.js"></script>
+</body></html>
